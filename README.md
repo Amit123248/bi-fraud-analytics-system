@@ -120,4 +120,4 @@ streamlit run dashboard/app.py
 
 ## 📧 Contact
 
-Built by [Your Name] | [your.email@gmail.com] | [LinkedIn URL]
+Built by Amit Agarwal | [amitagarwal47265@gmail.com] | [www.linkedin.com/in/amit-agarwal-874324300]
