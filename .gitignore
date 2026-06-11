@@ -4,5 +4,7 @@ __pycache__/
 .env
 data/raw/
 data/processed/
-*.xlsx
-*.pdf
+reports/*.xlsx
+reports/*.pdf
+.streamlit/secrets.toml
+dashboard/users.json

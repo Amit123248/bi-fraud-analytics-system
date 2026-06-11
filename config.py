@@ -1,13 +1,22 @@
 # config.py
-DB_CONFIG = {
-    "host": "localhost",
-    "port": 5432,
-    "database": "bi_fraud_db",
-    "user": "postgres",
-    "password": "admin123"
-}
+import os
 
-DB_URL = "postgresql://postgres:admin123@localhost:5432/bi_fraud_db"
+def get_db_url():
+    # On Streamlit Cloud — uses secrets
+    try:
+        import streamlit as st
+        url = st.secrets["DB_URL"]
+        return url
+    except Exception:
+        pass
 
-RAW_DATA_PATH = "data/raw/"
+    # Local fallback
+    return os.getenv(
+        "DB_URL",
+        "postgresql://postgres.ptoatpeqrkqzfxmciqid:Admin@123456@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres"
+    )
+
+DB_URL = get_db_url()
+
+RAW_DATA_PATH       = "data/raw/"
 PROCESSED_DATA_PATH = "data/processed/"
